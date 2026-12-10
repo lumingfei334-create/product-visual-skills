@@ -1,0 +1,80 @@
+{
+  "schema": "bike-photo-3d-replica.viewer-provenance/v1",
+  "source": {
+    "plugin": "aholo-lux3d",
+    "pluginVersion": "0.1.1",
+    "bundlePath": "skills/lux3d/core/viewer/viewer.bundle.js",
+    "bundleBytes": 728861,
+    "bundleSha256": "311716a4313eaa0eaeea2bf45470cef032b52b8c0569a9f36348cdb76b969b88",
+    "noticePath": "skills/lux3d/core/viewer/THIRD_PARTY_NOTICES.txt",
+    "apacheLicensePath": "skills/lux3d/core/viewer/APACHE-2.0.txt"
+  },
+  "artifact": {
+    "path": "library-prefix.js",
+    "bytes": 720108,
+    "sha256": "af53bc688a5035ff7d820551c1af7ac7e69a69ff6d33dfeaa99b2a9be7cf1df3",
+    "extraction": {
+      "startByteInclusive": 0,
+      "endByteExclusive": 720108,
+      "boundaryExcluded": "var zi=JSON.parse(document.getElementById(\"lux3d-data\").textContent)",
+      "boundaryOccurrences": 1
+    },
+    "modifications": "Exact source bundle prefix; no byte changes within the extracted range. The Lux3D viewer application beginning at the boundary is excluded. Existing embedded license comments are preserved.",
+    "format": "Minified script prefix with original internal symbols; not an ES module or a complete viewer."
+  },
+  "components": [
+    {
+      "name": "Three.js core and addons",
+      "version": "0.185.1",
+      "versionEvidence": "THIRD_PARTY_NOTICES.txt",
+      "addons": [
+        "GLTFLoader",
+        "OrbitControls",
+        "RoomEnvironment",
+        "DRACOLoader",
+        "KTX2Loader"
+      ],
+      "license": "MIT",
+      "licenseFile": "THIRD_PARTY_NOTICES.txt"
+    },
+    {
+      "name": "Meshoptimizer decoder",
+      "version": null,
+      "versionEvidence": "No standalone meshoptimizer version stated in the supplied local notices.",
+      "license": "MIT",
+      "licenseFile": "THIRD_PARTY_NOTICES.txt"
+    }
+  ],
+  "licenseScope": {
+    "basis": "Supplied local copyright and license notices, read without network access.",
+    "mit": "The supplied MIT notice permits use, copying, modification and distribution subject to retaining its copyright and permission notice. The complete original notices are preserved beside the unchanged extracted library bytes.",
+    "apache": "The source notices identify Draco and Basis Universal decoder resources as Apache-2.0. APACHE-2.0.txt and the full source notice are retained verbatim for attribution completeness; this does not relabel the MIT libraries as Apache-2.0.",
+    "excludedResources": [
+      "decoders.json (separate Draco and Basis Universal decoder resources)",
+      "Lux3D viewer application after the extraction boundary",
+      "Lux3D logos, CSS, HTML, and locale assets"
+    ],
+    "distributionRequirement": "Keep THIRD_PARTY_NOTICES.txt and APACHE-2.0.txt with copies of this vendored library; preserve embedded copyright/license comments. No license is asserted here for the excluded Lux3D application."
+  },
+  "licenseFiles": [
+    {
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "bytes": 12960,
+      "sha256": "b99cf4ce1094c25bca6758333a92f9b884dce8be702b5c33df9d1b02c0f58f1c",
+      "copiedVerbatim": true
+    },
+    {
+      "path": "APACHE-2.0.txt",
+      "bytes": 11399,
+      "sha256": "7fab1461b41970ff376f1c9303a637076bfaaeb71cd12dd3a1c44aaf59a1a2b9",
+      "copiedVerbatim": true
+    }
+  ],
+  "verification": {
+    "sourceBundleHashMatched": true,
+    "extractedPrefixHashMatched": true,
+    "networkUsed": false,
+    "credentialsRead": false,
+    "personalAbsolutePathsIncluded": false
+  }
+}

@@ -2,7 +2,22 @@
 
 English · [简体中文](README.zh-CN.md)
 
-A Codex skill for turning product photographs into editable Blender scenes with a 3D generation plugin. Use a plugin-generated model as a starting point, refine the visible parts in Blender, and compare the result with the original photographs. The included cloud workflow targets **Lux3D**. The Blender revision and GLB inspection tools also work with an existing asset.
+Turn product references into editable Blender models with Lux3D, or start from an existing scene to revise one part and check the export.
+
+[![STONE bicycle showcase: complete model, drivetrain close-up and exploded assembly](examples/stone/showcase.gif)](examples/stone/showcase.mp4)
+
+**STONE · Blender product showcase** — [Open the full 24-second silent film](examples/stone/showcase.mp4). The assembled bike establishes the silhouette; the drivetrain close-up and exploded view reveal how its components fit together.
+
+## Try the offline demo
+
+From the repository root, run the two commands below with Python 3.9+. They use a small [desk lamp built in Blender](examples/desk-lamp/build.py) with six named parts. The model is included, so you can try inspection and preview without installing Blender or opening a cloud account.
+
+```sh
+python skills/blender-product-modeling/scripts/inspect_glb.py examples/desk-lamp/desk-lamp.glb --report lamp-report.json
+python skills/blender-product-modeling/scripts/build_preview.py --model examples/desk-lamp/desk-lamp.glb --provenance local --output-dir lamp-preview
+```
+
+Open `lamp-preview/preview.html` to orbit and zoom. The report lists six meshes. On repeat runs, choose fresh output paths.
 
 ## Main features
 

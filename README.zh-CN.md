@@ -2,7 +2,22 @@
 
 [English](README.md) · 简体中文
 
-这是一套把产品照片转成可编辑 Blender 场景的 Codex 技能。先用 3D 生成插件取得初始模型，再在 Blender 中修整轮廓、零件和材质，并用原始照片逐角度对照。当前提供 **Lux3D** 云端流程；已有模型也可以直接进入 Blender 返修或 GLB 检查。
+通过 Lux3D 和 Blender 将产品参考图做成可编辑的模型；也可以从已有工程开始，只修改指定部件，再检查最终导出。
+
+[![玄石 STONE 模型演示：整车轮廓、传动特写和零件分解](examples/stone/showcase.gif)](examples/stone/showcase.mp4)
+
+**玄石 STONE · Blender 产品展示**　[打开完整 24 秒无声成片](examples/stone/showcase.mp4)。整车镜头展示轮廓，传动特写和分解视图展示零件之间的装配关系。
+
+## 试用离线演示
+
+在仓库根目录用 Python 3.9+ 运行下面两条命令。示例是一盏[用 Blender 搭建的台灯](examples/desk-lamp/build.py)，包含六个有名称的部件。仓库已附模型，可以直接体验检查和预览，无需安装 Blender 或开通云端账号。
+
+```sh
+python skills/blender-product-modeling/scripts/inspect_glb.py examples/desk-lamp/desk-lamp.glb --report lamp-report.json
+python skills/blender-product-modeling/scripts/build_preview.py --model examples/desk-lamp/desk-lamp.glb --provenance local --output-dir lamp-preview
+```
+
+打开 `lamp-preview/preview.html` 即可旋转、缩放模型，检查报告中可看到六个网格。重复运行时请使用新的报告名和输出目录。
 
 ## 主要功能
 

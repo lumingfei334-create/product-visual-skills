@@ -20,16 +20,16 @@ SCRIPT_DIR=Path(__file__).resolve().parent
 VIEWER=SCRIPT_DIR.parent/'assets'/'viewer'
 EXPECTED_LIBRARY_SHA='af53bc688a5035ff7d820551c1af7ac7e69a69ff6d33dfeaa99b2a9be7cf1df3'
 DEFAULT_FOCUSES={
-    'overview':{'label':'整车','direction':[1.0,.40,3.5]},
-    'saddle':{'label':'坐垫','direction':[.55,.40,1.4],
+    'overview':{'label':'Overview','direction':[1.0,.40,3.5]},
+    'saddle':{'label':'Saddle','direction':[.55,.40,1.4],
               'groups':[{'name':'shell','prefixes':['Saddle','Seat_Cushion']}],
               'excludeContains':['rail','clamp','reflector','bracket']},
-    'drivetrain':{'label':'传动','direction':[.15,.16,1.0],
+    'drivetrain':{'label':'Drivetrain','direction':[.15,.16,1.0],
                   'groups':[{'name':name.lower(),'prefixes':['DT_'+name]}
                             for name in ['Chain','Crank','Cassette','Derailleur']]},
-    'derailleur':{'label':'后拨','direction':[-.15,.12,1.0],
+    'derailleur':{'label':'Derailleur','direction':[-.15,.12,1.0],
                   'groups':[{'name':'derailleur','prefixes':['DT_Derailleur']}]},
-    'logos':{'label':'标识','direction':[.06,.035,1.0],
+    'logos':{'label':'Markings','direction':[.06,.035,1.0],
              'groups':[{'name':'decals','prefixes':['PhotoDecal']}],
              'excludeContains':['wheel','rim']}
 }
@@ -144,7 +144,7 @@ def main():
     parser.add_argument('--model',type=Path,help='Actual final local Blender GLB.')
     parser.add_argument('--output-dir',type=Path,help='New delivery directory; never overwrites an existing one.')
     parser.add_argument('--revision',type=parse_revision,default='local',help='Local revision identifier.')
-    parser.add_argument('--title',default='自行车模型 · 本地修正版',help='Visible page title, independent of brand/color.')
+    parser.add_argument('--title',default='Product Model · Blender',help='Visible page title, independent of brand/color.')
     parser.add_argument('--views',type=parse_views,default=['overview'],
                         help='Requested view IDs, starting with overview. Built-ins: '+', '.join(DEFAULT_FOCUSES))
     parser.add_argument('--focus-config',type=Path,help='JSON mapping of custom/overridden view specifications; see references/preview.md.')
@@ -156,7 +156,7 @@ def main():
     if any(name not in focuses for name in args.views):parser.error('A requested view is absent from the built-ins/focus config.')
     title=args.title
     details=' / '.join(focuses[name]['label'] for name in args.views if name!='overview')
-    subtitle=args.subtitle or ('本地 Blender 模型的离线预览'+(f'，查看{details}细节。' if details else '。'))
+    subtitle=args.subtitle or ('Offline Blender model preview'+(f' with detail views: {details}.' if details else '.'))
     prefix,runtime=library_code()
     if args.check_runtime:
         print(json.dumps({'runtimeAvailable':True,**runtime,'modelValidated':False,'previewBuilt':False},ensure_ascii=False,indent=2));return
@@ -184,7 +184,7 @@ def main():
                         'provenance':'Local Blender revision','sha256':sha,
                         'modelBase64':base64.b64encode(raw).decode()},ensure_ascii=False).replace('<','\\u003c')
     page='''<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; connect-src data: blob:; worker-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>__TITLE__</title><style>
 :root{color-scheme:light;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#18372f;background:#f1f4f0}
@@ -192,15 +192,15 @@ def main():
 .panel{border:1px solid #cbd7cd;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 10px 36px #13281d07}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 18px;background:#fbfcfa;border-bottom:1px solid #dae2da}.view-buttons,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}button,a.download{font:inherit;font-size:13px;border:1px solid #c8d5cb;border-radius:7px;background:white;color:#214a38;padding:9px 16px;cursor:pointer;text-decoration:none}button:hover,a.download:hover{background:#edf3ec}button[aria-pressed="true"]{background:#1d4938;color:#fff;border-color:#1d4938}button:focus-visible,a:focus-visible{outline:3px solid #b5854b;outline-offset:3px}button:disabled,a[aria-disabled="true"]{opacity:.45;cursor:default}.reset{border-color:#baa184;color:#765932}.stage{height:clamp(420px,68vh,740px);position:relative;touch-action:none;background:radial-gradient(ellipse at 50% 36%,#fafcf9,#e5ebe5 90%)}canvas{display:block;width:100%;height:100%;outline:none;touch-action:none}canvas:focus-visible{outline:2px solid #b5854b;outline-offset:-3px}.loading{position:absolute;inset:0;display:grid;place-items:center;color:#5a7262;background:#eef2ed;font-size:14px;pointer-events:none}.loading[hidden]{display:none}.statusbar{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #dae2da;padding:12px 18px;color:#597264;font-size:12px}.hint{color:#7c877e}footer{margin:18px 3px;color:#738077;font-size:11px;line-height:1.8}footer p{margin:5px 0}details{margin-top:10px}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.5 ui-monospace,monospace;max-height:300px;overflow:auto;padding:12px;background:#e8eee7;border-radius:8px}
 @media(max-width:720px){main{width:calc(100% - 24px);margin-top:20px}header{display:block}.local-badge{display:inline-block;margin-top:14px}.toolbar{align-items:flex-start;flex-direction:column;padding:12px}.stage{height:58vh;min-height:360px}.statusbar{display:block;line-height:1.7}.actions{width:100%;justify-content:space-between}button,a.download{padding:9px 13px}}
 </style></head><body><main>
-<header><div><p class="eyebrow">BICYCLE · LOCAL MODEL</p><h1>__TITLE__</h1><p class="subtitle">__SUBTITLE__</p></div><span class="local-badge">本地 Blender 修正版 · __REVISION__</span></header>
-<section class="panel" aria-label="三维模型预览">
-<div class="toolbar"><div class="view-buttons" role="group" aria-label="查看位置">
+<header><div><p class="eyebrow">PRODUCT · LOCAL MODEL</p><h1>__TITLE__</h1><p class="subtitle">__SUBTITLE__</p></div><span class="local-badge">Blender revision · __REVISION__</span></header>
+<section class="panel" aria-label="3D model preview">
+<div class="toolbar"><div class="view-buttons" role="group" aria-label="Camera views">
 __VIEW_BUTTONS__</div>
-<div class="actions"><button type="button" class="reset" id="reset-view" disabled>重置视角</button><a class="download" id="download-model" href="#" download="scene.glb" aria-disabled="true">下载 GLB ↓</a></div></div>
-<div id="model-stage" class="stage" data-preview-state="waiting"><canvas id="model-canvas" tabindex="0" aria-label="拖动旋转模型，滚轮缩放"></canvas><div class="loading" id="loading-overlay">正在载入本地模型…</div></div>
-<div class="statusbar"><span id="load-status" role="status">正在载入</span><span class="hint">拖动旋转 · 滚轮缩放 · 选择细节视角</span></div></section>
-<footer><p>离线单文件预览 · 本地模型文件 SHA-256：<span id="model-sha">__SHA__</span></p><p>此预览用于查看几何与材质；实物尺寸与照片一致性需另行核对。</p><details><summary>开源运行库与许可证</summary><pre>__NOTICES__</pre></details></footer>
-</main><noscript>此交互预览需要启用 JavaScript；同目录提供 scene.glb 原文件。</noscript>
+<div class="actions"><button type="button" class="reset" id="reset-view" disabled>Reset view</button><a class="download" id="download-model" href="#" download="scene.glb" aria-disabled="true">Download GLB ↓</a></div></div>
+<div id="model-stage" class="stage" data-preview-state="waiting"><canvas id="model-canvas" tabindex="0" aria-label="Drag to orbit, scroll to zoom"></canvas><div class="loading" id="loading-overlay">Loading local model…</div></div>
+<div class="statusbar"><span id="load-status" role="status">Loading</span><span class="hint">Drag to orbit · Scroll to zoom · Select a view</span></div></section>
+<footer><p>Offline preview · Model SHA-256: <span id="model-sha">__SHA__</span></p><p>Use this preview to inspect geometry and materials. Verify dimensions against measured references.</p><details><summary>Open-source libraries and licenses</summary><pre>__NOTICES__</pre></details></footer>
+</main><noscript>Enable JavaScript to interact, or open the accompanying scene.glb.</noscript>
 <script id="local-model-data" type="application/json">__PAYLOAD__</script><script type="module">__LIBRARY__
 __APP__</script></body></html>'''
     view_buttons=''.join(f'<button type="button" id="view-{name}" data-view="{name}" aria-pressed="{str(name=="overview").lower()}" disabled>{html.escape(focuses[name]["label"])}</button>' for name in args.views)

@@ -2,7 +2,7 @@
 
 Use this helper for geometry honestly produced locally. `--provenance local` records that declaration; a filename or an empty cloud field is not proof. A mixed asset that retains generated source geometry belongs in its source-aware delivery workflow (for Lux3D, use the official scene binding). Preserve truthful provenance. The builder rejects recognized nonempty source-inheritance fields and does not remove or rewrite them.
 
-This local viewer is a delivery option after the required quoted cloud-generation stage, including when subsequent Blender reconstruction replaces all inherited geometry. It is not a local-only alternative to that stage; retain the actual cloud task, quote and inspected-source records separately.
+Use this viewer for fully local Blender models, including reconstructions in which all inherited geometry was replaced. If a provider contributed a reference, retain its task, quote and inspected-source records separately.
 
 ## Build
 
@@ -13,8 +13,8 @@ python3 "$SKILL_DIR/scripts/build_preview.py" \
   --model /path/to/final-model.glb \
   --output-dir /path/to/new-delivery \
   --provenance local \
-  --title '自行车 · 第三版' --revision v03 \
-  --views overview,drivetrain,derailleur
+  --title 'Product Model · Revision 3' --revision v03 \
+  --views overview
 ```
 
 `SKILL_DIR` denotes the installed skill directory. `--help` runs without external dependencies. `--check-runtime` verifies the vendored library only; it does not certify a model or browser behavior. The default is `--views overview` with a neutral title and revision. Use `--subtitle` for a project-specific description.

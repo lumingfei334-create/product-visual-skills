@@ -1,4 +1,0 @@
-interface:
-  display_name: "自行车照片三维复刻"
-  short_description: "先完成 Lux3D 报价和云端生成，再自主精修与验收，交付模型和离线预览"
-  default_prompt: "使用 $bike-photo-3d-replica，检查 Lux3D 和 Blender MCP，先取得真实报价并在授权预算内完成云端生成，再根据照片自主精修、发现并修正问题，最终交付 Blender 工程、GLB 和离线预览。"

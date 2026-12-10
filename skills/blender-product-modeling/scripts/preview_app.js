@@ -175,7 +175,7 @@
       resizeObserver.observe(stage);
       showView('overview');
       setStatus(requestedViews.every(name => focuses.has(name))
-        ? '模型已载入 · 可切换细节视角' : '模型已载入 · 部分细节视角不可用');
+        ? 'Model ready' : 'Model ready · Some detail views unavailable');
       renderer.setAnimationLoop(render);
       downloadUrl = URL.createObjectURL(new Blob([bytes], { type: 'model/gltf-binary' }));
       document.querySelector('#download-model').href = downloadUrl;
@@ -183,8 +183,8 @@
     } catch (error) {
       stage.dataset.previewState = 'error';
       stage.dataset.errorMessage = String(error.message || error);
-      document.querySelector('#loading-overlay').textContent = '模型未能载入，请查看同目录的 scene.glb。';
-      setStatus('载入失败');
+      document.querySelector('#loading-overlay').textContent = 'Could not load the model. Open the accompanying scene.glb.';
+      setStatus('Load failed');
       console.error('Local model preview failed:', error);
     }
   }

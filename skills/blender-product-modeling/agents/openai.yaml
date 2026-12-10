@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender Product Modeling"
+  short_description: "Model products from photos, refine parts in Blender, and inspect GLB exports"
+  default_prompt: "Use $blender-product-modeling to reconstruct this product from reference photos or refine the supplied Blender scene and check its export."
